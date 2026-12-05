@@ -80,6 +80,10 @@ body {
   background: #10b981;
 }
 
+.dot.preview {
+  background: #38bdf8;
+}
+
 .dot.disconnected {
   background: #ef4444;
 }

@@ -42,7 +42,9 @@ export default function App() {
 
   useEffect(() => {
     checkHealth()
-      .then(() => setDbStatus("connected"))
+      .then((res) =>
+        setDbStatus(res?.database === "static-preview" ? "preview" : "connected")
+      )
       .catch(() => setDbStatus("disconnected"));
   }, []);
 
@@ -116,9 +118,11 @@ export default function App() {
               Database:{" "}
               {dbStatus === "connected"
                 ? "MySQL Connected"
-                : dbStatus === "checking"
-                  ? "Checking..."
-                  : "Offline / Check Backend"}
+                : dbStatus === "preview"
+                  ? "Static Demo Preview"
+                  : dbStatus === "checking"
+                    ? "Checking..."
+                    : "Offline / Check Backend"}
             </span>
           </div>
         </div>
